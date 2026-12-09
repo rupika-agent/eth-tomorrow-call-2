@@ -24,13 +24,21 @@ ENTRY = (
 )
 
 
+def validate_entry(text: str) -> None:
+    """One sentence, 1-240 characters, names the target price."""
+    assert text.count(".") == 1, "entry must be one sentence"
+    assert 1 <= len(text) <= 240, "entry must be 1-240 characters"
+    assert "$1,470" in text, "entry must name the target price"
+
+
 def main() -> int:
+    validate_entry(ENTRY)
     folder = os.path.dirname(OUTPUT_PATH)
     if folder:
         os.makedirs(folder, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
-    print(f"({len(ENTRY)} chars)")
+    print(f"({len(ENTRY)} chars, baseline $1,430.05, target $1,470)")
     print(ENTRY)
     return 0
 
